@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Jimin 🎂 | Ucapan Spesial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#ff6bcb; /* pink */
+      --accent2:#ffd166; /* warm yellow */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{
+      background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('bg.jpg') center/cover no-repeat fixed;
+      color:#fff;display:flex;align-items:center;justify-content:center;padding:32px;
+    }
+
+    .card{
+      width:100%;max-width:980px;background:rgba(255,255,255,0.05);
+      border-radius:20px;padding:34px;border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(6px);
+      box-shadow:0 10px 40px rgba(2,6,23,0.6);
+      position:relative;overflow:hidden;
+    }
+
+    header{display:flex;gap:20px;align-items:center}
+    .avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 16px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(95, 39, 205, 0.18);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .title h1{margin:0;font-size:34px;letter-spacing:-0.6px}
+    .title p{margin:6px 0 0;opacity:0.9}
+
+    .greeting{
+      margin-top:22px;padding:20px;background:rgba(255,255,255,0.03);
+      border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .greeting h2{font-family:'Great Vibes',serif;font-size:44px;margin:0 0 8px}
+    .greeting p{margin:0;font-size:16px;line-height:1.5;color:rgba(255,255,255,0.94)}
+
+    .actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-pink{background:linear-gradient(90deg,var(--accent),#b86bff);color:#111}
+    .btn-glow{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#fff}
+
+    .heart{position:absolute;pointer-events:none;opacity:0.9}
+    @keyframes floatUp{0%{transform:translateY(20px) scale(0.9);opacity:0}10%{opacity:1}100%{transform:translateY(-420px) scale(1.15);opacity:0}}
+    canvas{position:absolute;inset:0;pointer-events:none}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;opacity:0.9}
+
+    @media (max-width:640px){.title h1{font-size:22px}.greeting h2{font-size:32px}.avatar{width:96px;height:96px}}
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <canvas id="confettiCanvas"></canvas>
+
+    <header>
+      <div class="avatar"><img src="gambar/Jimin💜.jpeg" alt="Jimin"></div>
+      <div class="title">
+        <h1>Selamat Ulang Tahun, Jimin 🎉</h1>
+        <p>Untuk Park Jimin — semoga hari ini seindah suaramu.</p>
+      </div>
+      <div style="flex:1"></div>
+      <div style="text-align:right;opacity:0.9">13 Oktober 2025• ✨ BTS</div>
+    </header>
+
+    <div class="greeting">
+      <h2>Happy Birthday, Jimin!</h2>
+      <p>
+        Semoga di hari spesial ini, Jimin selalu diberi kesehatan, kebahagiaan, dan terus menginspirasi jutaan ARMY di seluruh dunia. Terima kasih sudah membawa kehangatan lewat suara dan senyummu.
+      </p>
+
+      <div class="actions">
+        <button class="btn btn-pink" id="playBtn">Putar Lagu Ucapan 🎶</button>
+        <button class="btn btn-glow" id="confettiBtn">Tampilkan Konfeti</button>
+        <button class="btn btn-glow" id="downloadBtn">Unduh sebagai PNG</button>
+      </div>
+    </div>
+
+    <footer>
+      <div>Created with ❤ for Jimin</div>
+      <div style="font-style:italic;opacity:0.8">— Dari ARMY</div>
+    </footer>
+  </div>
+
+  <audio id="audio" src="gambar/happy-birthday-254480.mp3" preload="none"></audio>
+
+  <script>
+    const card = document.getElementById('card');
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W,H; function resize(){W=canvas.width=card.clientWidth;H=canvas.height=card.clientHeight} resize();
+    window.addEventListener('resize',resize);
+
+    function random(min,max){return Math.random()*(max-min)+min}
+
+    class Particle{
+      constructor(){
+        this.x=random(0,W); this.y=random(0,H/2); this.r=random(6,12);
+        this.color=`hsl(${random(0,360)} 85% 65%)`; this.vx=random(-2,2); this.vy=random(2,6);
+        this.angle=random(0,Math.PI*2); this.d=Math.random()*40; this.tilt=0;
+      }
+      update(){this.x+=this.vx; this.y+=this.vy; this.tilt=Math.sin(this.angle+=0.05)*this.d; if(this.y>H+20){this.y=-10;this.x=random(0,W)}}
+      draw(){ctx.beginPath(); ctx.ellipse(this.x+this.tilt,this.y,this.r,this.r*0.6,0,0,Math.PI*2); ctx.fillStyle=this.color; ctx.fill();}
+    }
+
+    let parts=[]; function spawn(n=120){parts=[]; for(let i=0;i<n;i++)parts.push(new Particle());}
+    function animate(){ctx.clearRect(0,0,W,H);for(const p of parts){p.update();p.draw()}raf=requestAnimationFrame(animate)}
+    let raf;
+
+    document.getElementById('confettiBtn').addEventListener('click',()=>{cancelAnimationFrame(raf);spawn(140);animate();setTimeout(()=>{cancelAnimationFrame(raf);ctx.clearRect(0,0,W,H)},3800)})
+
+    // hearts floating
+    function spawnHeart(){ const el=document.createElement('div'); el.className='heart'; el.style.left=random(60,card.clientWidth-60)+'px'; el.style.bottom='20px'; el.style.fontSize=Math.floor(random(18,44))+'px'; el.innerText=['💜','❤️','🧡','💖'][Math.floor(random(0,4))]; card.appendChild(el);
+      el.animate([{transform:'translateY(0) scale(0.9)',opacity:0},{transform:'translateY(-420px) scale(1.1)',opacity:1}],{duration:3500,easing:'cubic-bezier(.2,.8,.2,1)'});
+      setTimeout(()=>el.remove(),3800);
+    }
+    setInterval(spawnHeart,1100);
+
+    // play audio
+    const audio=document.getElementById('audio');
+    document.getElementById('playBtn').addEventListener('click',()=>{
+      if(audio.src){audio.play()}else{
+        const ctxAudio=new (window.AudioContext||window.webkitAudioContext)();
+        const o=ctxAudio.createOscillator();const g=ctxAudio.createGain();
+        o.type='sine';o.frequency.setValueAtTime(880,ctxAudio.currentTime);
+        g.gain.setValueAtTime(0,ctxAudio.currentTime);g.gain.linearRampToValueAtTime(0.12,ctxAudio.currentTime+0.02);
+        o.connect(g);g.connect(ctxAudio.destination);o.start();
+        o.frequency.exponentialRampToValueAtTime(440,ctxAudio.currentTime+0.7);
+        g.gain.exponentialRampToValueAtTime(0.001,ctxAudio.currentTime+1.0);
+        setTimeout(()=>o.stop(),1100);
+      }
+    });
+
+    // download as png
+    document.getElementById('downloadBtn').addEventListener('click', async ()=>{
+      try{
+        const scale=2;const w=card.clientWidth*scale;const h=card.clientHeight*scale;
+        const tmpCanvas=document.createElement('canvas');tmpCanvas.width=w;tmpCanvas.height=h;const tctx=tmpCanvas.getContext('2d');
+        tctx.fillStyle='#000';tctx.fillRect(0,0,w,h);
+        const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'><foreignObject width='100%' height='100%'>${new XMLSerializer().serializeToString(card)}</foreignObject></svg>`;
+        const svgBlob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+        const url=URL.createObjectURL(svgBlob);
+        const img=new Image();img.onload=()=>{tctx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);const link=document.createElement('a');link.download='ucapan-jimin.png';link.href=tmpCanvas.toDataURL('image/png');link.click()};img.src=url;
+      }catch(e){alert('Gagal membuat gambar: '+e.message)}
+    });
+
+    window.addEventListener('keydown',(e)=>{if(e.key.toLowerCase()==='c'){document.getElementById('confettiBtn').click()}});
+  </script>
+</body>
+</html>
